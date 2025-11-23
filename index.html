@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desenvolvimento Web Profissional | Landing Pages & Sites</title>
+    <meta name="description" content="Criação de Landing Pages de alta conversão e Websites completos. Design moderno, performance e resultados.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a', // Slate 900
+                            darker: '#020617', // Slate 950
+                            primary: '#3b82f6', // Blue 500
+                            accent: '#10b981', // Emerald 500
+                            purple: '#8b5cf6', // Violet 500
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="antialiased relative">
+
+    <!-- 3D Background Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 cursor-pointer">
+                    <span class="text-2xl font-bold tracking-tight text-white">Kauan<span class="text-brand-primary"> <\Fortunato></span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#sobre" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Sobre</a>
+                        <a href="#servicos" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Serviços</a>
+                        <a href="#portfolio" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Portfólio</a>
+                        <a href="#contacto" class="bg-brand-primary hover:bg-blue-600 text-white px-5 py-2 rounded-full text-sm font-medium transition-all hover-glow">
+                            Pedir Orçamento
+                        </a>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-brand-darker border-b border-gray-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#sobre" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Sobre</a>
+                <a href="#servicos" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Serviços</a>
+                <a href="#portfolio" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Portfólio</a>
+                <a href="#contacto" class="text-brand-primary font-bold block px-3 py-2 rounded-md text-base">Contactar Agora</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+            <div class="inline-block mb-4 px-4 py-1 rounded-full border border-brand-primary/30 bg-brand-primary/10 backdrop-blur-sm">
+                <span class="text-brand-primary text-sm font-semibold tracking-wide uppercase">Desenvolvimento Web Especializado</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                Crio Landing Pages e Sites <br class="hidden md:block" />
+                <span class="text-gradient">Que Convertem e Vendem</span>
+            </h1>
+            
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400 mb-10">
+                Design moderno, performance máxima e foco total nos resultados do seu negócio. Transformo visitantes em clientes.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#contacto" class="px-8 py-4 rounded-lg bg-brand-primary text-white font-bold text-lg hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/30 transform hover:-translate-y-1">
+                    Começar Projeto
+                </a>
+                <a href="#portfolio" class="px-8 py-4 rounded-lg glass-card text-white font-semibold text-lg hover:bg-white/10 transition-all border border-gray-600">
+                    Ver Trabalhos
+                </a>
+            </div>
+
+            <!-- Elemento visual indicativo de scroll -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-gray-500">
+                <i class="fas fa-chevron-down text-xl"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mim (Resumo) -->
+    <section id="sobre" class="py-20 bg-brand-darker/50 relative z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-white mb-8">Mais do que código, crio soluções.</h2>
+            <p class="text-lg text-gray-400 leading-relaxed">
+                Sou um desenvolvedor web focado em criar ferramentas digitais que funcionam. Especializo-me na construção de <span class="text-white font-semibold">Landing Pages</span> rápidas e eficazes para campanhas e vendas, e <span class="text-white font-semibold">Sites Completos</span> para empresas que necessitam de uma presença robusta.
+            </p>
+            <p class="mt-4 text-sm text-gray-500">
+                <i class="fas fa-cube mr-2 text-brand-purple"></i>
+                Diferencial tecnológico: Possuo experiência em Three.js para criar elementos 3D interativos quando o projeto exige aquele toque extra de inovação.
+            </p>
+        </div>
+    </section>
+
+    <!-- Secção de Serviços & Comparativo -->
+    <section id="servicos" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Qual é a solução ideal para si?</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Analiso cada caso para sugerir a melhor opção para o seu negócio.
+                    Aqui está a diferença entre os meus dois principais serviços:
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Card Landing Page -->
+                <div class="glass-card p-8 rounded-2xl hover:border-brand-accent transition-colors duration-300 group">
+                    <div class="w-14 h-14 bg-brand-accent/20 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-rocket text-2xl text-brand-accent"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Landing Page</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Uma página única, focada num único objetivo. É ideal para apresentar um serviço específico, lançar um produto ou captar leads.
+                    </p>
+                    <ul class="space-y-3 mb-8 text-gray-400">
+                        <li class="flex items-start"><i class="fas fa-check text-brand-accent mt-1 mr-3"></i> Simples, direta e objetiva</li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-accent mt-1 mr-3"></i> Ideal para campanhas de tráfego</li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-accent mt-1 mr-3"></i> Fotos, Serviços e Botão WhatsApp</li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-accent mt-1 mr-3"></i> Alto foco em conversão</li>
+                    </ul>
+                    <a href="#portfolio" class="text-brand-accent font-semibold hover:underline text-sm">Ver exemplo: capotopro.pt &rarr;</a>
+                </div>
+
+                <!-- Card Site Completo -->
+                <div class="glass-card p-8 rounded-2xl hover:border-brand-primary transition-colors duration-300 group">
+                    <div class="w-14 h-14 bg-brand-primary/20 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-layer-group text-2xl text-brand-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Site Institucional Completo</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Uma estrutura robusta com várias páginas (Início, Sobre, Serviços, Galeria). Indicado para quem quer consolidar a marca e aparecer melhor no Google.
+                    </p>
+                    <ul class="space-y-3 mb-8 text-gray-400">
+                        <li class="flex items-start"><i class="fas fa-check text-brand-primary mt-1 mr-3"></i> Múltiplas páginas de conteúdo</li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-primary mt-1 mr-3"></i> Maior autoridade e presença SEO</li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-primary mt-1 mr-3"></i> Painel administrativo (opcional)</li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-primary mt-1 mr-3"></i> Apresentação profunda do negócio</li>
+                    </ul>
+                    <a href="#portfolio" class="text-brand-primary font-semibold hover:underline text-sm">Ver exemplo: gotasaquisitivas.pt &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Apoio Técnico Banner -->
+            <div class="mt-12 max-w-5xl mx-auto glass-card rounded-xl p-8 flex flex-col md:flex-row items-center justify-between border border-gray-700">
+                <div class="flex items-center mb-6 md:mb-0">
+                    <div class="bg-gray-700 p-4 rounded-full mr-6">
+                        <i class="fas fa-server text-2xl text-white"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white">Solução Chave na Mão</h4>
+                        <p class="text-gray-400 mt-1">Cuido de toda a parte técnica: domínio, alojamento e publicação.</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <span class="text-green-400 text-sm font-bold tracking-wider uppercase bg-green-400/10 px-3 py-1 rounded-full">Tudo incluído</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfólio -->
+    <section id="portfolio" class="py-20 bg-black/30 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 text-center">Projetos Recentes</h2>
+            
+            <div class="grid md:grid-cols-2 gap-10">
+                
+                <!-- Projeto 1 -->
+                <div class="group relative rounded-xl overflow-hidden bg-gray-800 border border-gray-700 hover:border-brand-accent transition-all duration-500">
+                    <!-- Placeholder Image / Mockup -->
+                    <div class="h-64 bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform duration-700">
+                        <span class="text-6xl text-gray-600 font-bold opacity-20 group-hover:opacity-40">LP</span>
+                        <!-- NOTA: Aqui você colocaria uma imagem real: <img src="capoto.jpg" class="w-full h-full object-cover"> -->
+                    </div>
+                    
+                    <div class="p-6 relative">
+                        <div class="absolute -top-10 right-6 bg-brand-accent text-white p-3 rounded-full shadow-lg">
+                            <i class="fas fa-arrow-right transform -rotate-45 group-hover:rotate-0 transition-transform duration-300"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">CapotoPro</h3>
+                        <p class="text-sm text-brand-accent font-semibold mb-3 uppercase tracking-wider">Landing Page</p>
+                        <p class="text-gray-400 mb-4 line-clamp-2">
+                            Uma landing page simples e objetiva desenhada para conversão rápida e apresentação de serviços de construção.
+                        </p>
+                        <a href="https://capotopro.pt" target="_blank" class="inline-block text-white hover:text-brand-accent transition-colors border-b border-transparent hover:border-brand-accent">
+                            Visitar site online <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Projeto 2 -->
+                <div class="group relative rounded-xl overflow-hidden bg-gray-800 border border-gray-700 hover:border-brand-primary transition-all duration-500">
+                    <!-- Placeholder Image / Mockup -->
+                    <div class="h-64 bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform duration-700">
+                        <span class="text-6xl text-gray-600 font-bold opacity-20 group-hover:opacity-40">WEB</span>
+                    </div>
+                    
+                    <div class="p-6 relative">
+                        <div class="absolute -top-10 right-6 bg-brand-primary text-white p-3 rounded-full shadow-lg">
+                            <i class="fas fa-arrow-right transform -rotate-45 group-hover:rotate-0 transition-transform duration-300"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Gotas Aquisitivas</h3>
+                        <p class="text-sm text-brand-primary font-semibold mb-3 uppercase tracking-wider">Site Completo + Admin</p>
+                        <p class="text-gray-400 mb-4 line-clamp-2">
+                            Website institucional completo com painel administrativo personalizado para gestão de portfólio de obras e conteúdos.
+                        </p>
+                        <a href="https://gotasaquisitivas.pt" target="_blank" class="inline-block text-white hover:text-brand-primary transition-colors border-b border-transparent hover:border-brand-primary">
+                            Visitar site online <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Processo de Trabalho -->
+    <section class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white mb-16 text-center">Como vamos trabalhar</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-0 relative">
+                <!-- Linha conectora (Desktop) -->
+                <div class="hidden md:block absolute top-1/4 left-0 w-full h-0.5 bg-gray-800 -z-10 transform -translate-y-1/2"></div>
+
+                <!-- Passo 1 -->
+                <div class="text-center group">
+                    <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center border-2 border-gray-700 group-hover:border-brand-primary group-hover:bg-brand-primary/20 transition-all duration-300 mb-4">
+                        <i class="fas fa-comments text-xl text-gray-400 group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold">Descoberta</h4>
+                    <p class="text-xs text-gray-500 mt-2">Entender o seu negócio</p>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="text-center group">
+                    <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center border-2 border-gray-700 group-hover:border-brand-primary group-hover:bg-brand-primary/20 transition-all duration-300 mb-4">
+                        <i class="fas fa-pencil-ruler text-xl text-gray-400 group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold">Design</h4>
+                    <p class="text-xs text-gray-500 mt-2">Layout moderno e visual</p>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="text-center group">
+                    <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center border-2 border-gray-700 group-hover:border-brand-primary group-hover:bg-brand-primary/20 transition-all duration-300 mb-4">
+                        <i class="fas fa-code text-xl text-gray-400 group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold">Desenvolvimento</h4>
+                    <p class="text-xs text-gray-500 mt-2">Programação e Performance</p>
+                </div>
+                
+                 <!-- Passo 4 -->
+                 <div class="text-center group">
+                    <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center border-2 border-gray-700 group-hover:border-brand-primary group-hover:bg-brand-primary/20 transition-all duration-300 mb-4">
+                        <i class="fas fa-search text-xl text-gray-400 group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-white font-semibold">Revisão</h4>
+                    <p class="text-xs text-gray-500 mt-2">Ajustes finais</p>
+                </div>
+
+                <!-- Passo 5 -->
+                <div class="text-center group">
+                    <div class="w-16 h-16 mx-auto bg-brand-primary/20 rounded-full flex items-center justify-center border-2 border-brand-primary mb-4 shadow-[0_0_15px_rgba(59,130,246,0.5)]">
+                        <i class="fas fa-check text-xl text-brand-primary"></i>
+                    </div>
+                    <h4 class="text-white font-semibold">Publicação</h4>
+                    <p class="text-xs text-gray-500 mt-2">Site online e pronto</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto / CTA Final -->
+    <section id="contacto" class="py-24 bg-gradient-to-b from-transparent to-brand-darker relative z-10">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold text-white mb-6">Vamos elevar o nível do seu negócio?</h2>
+            <p class="text-xl text-gray-400 mb-12">
+                Entre em contacto para analisarmos o seu projeto. Respondo brevemente com uma proposta ou sugestão ideal para si.
+            </p>
+
+            <form action="https://formsubmit.co/kauanmatiasfortunato@gmail.com" method="POST" class="space-y-6 text-left glass-card p-8 rounded-2xl shadow-2xl">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Nome</label>
+                        <input type="text" class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-colors" placeholder="Seu nome">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                        <input type="email" class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-colors" placeholder="seu@email.com">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Telefone</label>
+                        <input type="tel" class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-colors" placeholder="Seu telefone">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Tipo de Projeto</label>
+                        <select class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-colors">
+                            <option value="landing-page">Landing Page</option>
+                            <option value="website">Site Institucional Completo</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Mensagem ou Ideia</label>
+                    <textarea rows="4" class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-colors" placeholder="Preciso de uma Landing Page para..."></textarea>
+                </div>
+                <button type="submit" class="w-full py-4 bg-brand-primary text-white font-bold rounded-lg hover:bg-blue-600 transition-all transform hover:-translate-y-1 shadow-lg shadow-blue-900/50">
+                    Enviar Pedido de Orçamento
+                </button>
+            </form>
+
+            <div class="mt-10 flex justify-center space-x-6 text-gray-400">
+                <a href="https://wa.me/351910937520" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-whatsapp text-2xl"></i></a>
+                <a href="https://www.linkedin.com/in/kauan-matias/" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-linkedin text-2xl"></i></a>
+                <a href="https://github.com/KauanFortunato" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-github text-2xl"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-darker border-t border-gray-800 py-8 text-center relative z-10">
+        <p class="text-gray-500 text-sm">
+            &copy; 2023 DevWeb. Todos os direitos reservados. <br>
+            <span class="text-xs opacity-50">Design e Desenvolvimento por mim.</span>
+        </p>
+    </footer>
+
+    <script type="text/javascript" src="assets/js/script.js"></script>
+</body>
+</html>
