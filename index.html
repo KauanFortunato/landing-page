@@ -44,14 +44,12 @@
         }
     </script>
 
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body class="antialiased relative">
 
-    <!-- 3D Background Container -->
     <div id="canvas-container"></div>
 
-    <!-- Navbar -->
     <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
@@ -66,9 +64,11 @@
                         <a href="#contacto" class="bg-brand-primary hover:bg-blue-600 text-white px-5 py-2 rounded-full text-sm font-medium transition-all hover-glow">
                             Pedir Orçamento
                         </a>
+                        <a href="https://wa.me/351910937520" target="_blank" class="bg-brand-accent hover:bg-green-600 text-white px-5 py-2 rounded-full text-sm font-medium transition-all hover-glow">
+                            <span><i class="fab fa-whatsapp text-base"></i></span>
+                        </a>
                     </div>
                 </div>
-                <!-- Mobile menu button -->
                 <div class="-mr-2 flex md:hidden">
                     <button type="button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
                         <i class="fas fa-bars text-xl"></i>
@@ -76,7 +76,6 @@
                 </div>
             </div>
         </div>
-        <!-- Mobile Menu -->
         <div class="hidden md:hidden bg-brand-darker border-b border-gray-800" id="mobile-menu">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
                 <a href="#sobre" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Sobre</a>
@@ -87,7 +86,6 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <section class="relative min-h-screen flex items-center justify-center pt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
             <div class="inline-block mb-4 px-4 py-1 rounded-full border border-brand-primary/30 bg-brand-primary/10 backdrop-blur-sm">
@@ -112,14 +110,12 @@
                 </a>
             </div>
 
-            <!-- Elemento visual indicativo de scroll -->
             <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-gray-500">
                 <i class="fas fa-chevron-down text-xl"></i>
             </div>
         </div>
     </section>
 
-    <!-- Sobre Mim (Resumo) -->
     <section id="sobre" class="py-20 bg-brand-darker/50 relative z-10">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 class="text-3xl font-bold text-white mb-8">Mais do que código, crio soluções.</h2>
@@ -133,7 +129,6 @@
         </div>
     </section>
 
-    <!-- Secção de Serviços & Comparativo -->
     <section id="servicos" class="py-24 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
@@ -145,7 +140,6 @@
             </div>
 
             <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                <!-- Card Landing Page -->
                 <div class="glass-card p-8 rounded-2xl hover:border-brand-accent transition-colors duration-300 group">
                     <div class="w-14 h-14 bg-brand-accent/20 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                         <i class="fas fa-rocket text-2xl text-brand-accent"></i>
@@ -163,7 +157,6 @@
                     <a href="#portfolio" class="text-brand-accent font-semibold hover:underline text-sm">Ver exemplo: capotopro.pt &rarr;</a>
                 </div>
 
-                <!-- Card Site Completo -->
                 <div class="glass-card p-8 rounded-2xl hover:border-brand-primary transition-colors duration-300 group">
                     <div class="w-14 h-14 bg-brand-primary/20 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                         <i class="fas fa-layer-group text-2xl text-brand-primary"></i>
@@ -182,7 +175,6 @@
                 </div>
             </div>
 
-            <!-- Apoio Técnico Banner -->
             <div class="mt-12 max-w-5xl mx-auto glass-card rounded-xl p-8 flex flex-col md:flex-row items-center justify-between border border-gray-700">
                 <div class="flex items-center mb-6 md:mb-0">
                     <div class="bg-gray-700 p-4 rounded-full mr-6">
@@ -200,7 +192,6 @@
         </div>
     </section>
 
-    <!-- Portfólio -->
     <section id="portfolio" class="py-20 bg-black/30 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 text-center">Projetos Recentes</h2>
@@ -209,44 +200,41 @@
                 
                 <!-- Projeto 1 -->
                 <div class="group relative rounded-xl overflow-hidden bg-gray-800 border border-gray-700 hover:border-brand-accent transition-all duration-500">
-                    <!-- Placeholder Image / Mockup -->
                     <div class="h-64 bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform duration-700">
-                        <span class="text-6xl text-gray-600 font-bold opacity-20 group-hover:opacity-40">LP</span>
-                        <!-- NOTA: Aqui você colocaria uma imagem real: <img src="capoto.jpg" class="w-full h-full object-cover"> -->
-                    </div>
-                    
-                    <div class="p-6 relative">
-                        <div class="absolute -top-10 right-6 bg-brand-accent text-white p-3 rounded-full shadow-lg">
-                            <i class="fas fa-arrow-right transform -rotate-45 group-hover:rotate-0 transition-transform duration-300"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white mb-2">CapotoPro</h3>
-                        <p class="text-sm text-brand-accent font-semibold mb-3 uppercase tracking-wider">Landing Page</p>
-                        <p class="text-gray-400 mb-4 line-clamp-2">
-                            Uma landing page simples e objetiva desenhada para conversão rápida e apresentação de serviços de construção.
-                        </p>
-                        <a href="https://capotopro.pt" target="_blank" class="inline-block text-white hover:text-brand-accent transition-colors border-b border-transparent hover:border-brand-accent">
-                            Visitar site online <i class="fas fa-external-link-alt ml-1 text-xs"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Projeto 2 -->
-                <div class="group relative rounded-xl overflow-hidden bg-gray-800 border border-gray-700 hover:border-brand-primary transition-all duration-500">
-                    <!-- Placeholder Image / Mockup -->
-                    <div class="h-64 bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform duration-700">
-                        <span class="text-6xl text-gray-600 font-bold opacity-20 group-hover:opacity-40">WEB</span>
+                        <img src="assets/images/capoto.png" class="w-full h-full object-cover">
                     </div>
                     
                     <div class="p-6 relative">
                         <div class="absolute -top-10 right-6 bg-brand-primary text-white p-3 rounded-full shadow-lg">
                             <i class="fas fa-arrow-right transform -rotate-45 group-hover:rotate-0 transition-transform duration-300"></i>
                         </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">CapotoPro</h3>
+                        <p class="text-sm text-brand-primary font-semibold mb-3 uppercase tracking-wider">Landing Page</p>
+                        <p class="text-gray-400 mb-4 line-clamp-2">
+                            Uma landing page simples e objetiva desenhada para conversão rápida e apresentação de serviços de construção.
+                        </p>
+                        <a href="https://capotopro.pt" target="_blank" class="inline-block text-white hover:text-brand-primary transition-colors border-b border-transparent hover:border-brand-primary">
+                            Visitar site online <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Projeto 2 -->
+                <div class="group relative rounded-xl overflow-hidden bg-gray-800 border border-gray-700 hover:border-brand-accent transition-all duration-500">
+                    <div class="h-64 bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform duration-700">
+                        <img src="assets/images/gotas.png" class="w-full h-full object-cover">
+                    </div>
+                    
+                    <div class="p-6 relative">
+                        <div class="absolute -top-10 right-6 bg-brand-accent text-white p-3 rounded-full shadow-lg">
+                            <i class="fas fa-arrow-right transform -rotate-45 group-hover:rotate-0 transition-transform duration-300"></i>
+                        </div>
                         <h3 class="text-2xl font-bold text-white mb-2">Gotas Aquisitivas</h3>
-                        <p class="text-sm text-brand-primary font-semibold mb-3 uppercase tracking-wider">Site Completo + Admin</p>
+                        <p class="text-sm text-brand-accent font-semibold mb-3 uppercase tracking-wider">Site Completo + Admin</p>
                         <p class="text-gray-400 mb-4 line-clamp-2">
                             Website institucional completo com painel administrativo personalizado para gestão de portfólio de obras e conteúdos.
                         </p>
-                        <a href="https://gotasaquisitivas.pt" target="_blank" class="inline-block text-white hover:text-brand-primary transition-colors border-b border-transparent hover:border-brand-primary">
+                        <a href="https://gotasaquisitivas.pt" target="_blank" class="inline-block text-white hover:text-brand-accent transition-colors border-b border-transparent hover:border-brand-primary">
                             Visitar site online <i class="fas fa-external-link-alt ml-1 text-xs"></i>
                         </a>
                     </div>
@@ -256,16 +244,13 @@
         </div>
     </section>
 
-    <!-- Processo de Trabalho -->
     <section class="py-20 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-3xl font-bold text-white mb-16 text-center">Como vamos trabalhar</h2>
             
             <div class="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-0 relative">
-                <!-- Linha conectora (Desktop) -->
                 <div class="hidden md:block absolute top-1/4 left-0 w-full h-0.5 bg-gray-800 -z-10 transform -translate-y-1/2"></div>
 
-                <!-- Passo 1 -->
                 <div class="text-center group">
                     <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center border-2 border-gray-700 group-hover:border-brand-primary group-hover:bg-brand-primary/20 transition-all duration-300 mb-4">
                         <i class="fas fa-comments text-xl text-gray-400 group-hover:text-white"></i>
@@ -274,7 +259,6 @@
                     <p class="text-xs text-gray-500 mt-2">Entender o seu negócio</p>
                 </div>
 
-                <!-- Passo 2 -->
                 <div class="text-center group">
                     <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center border-2 border-gray-700 group-hover:border-brand-primary group-hover:bg-brand-primary/20 transition-all duration-300 mb-4">
                         <i class="fas fa-pencil-ruler text-xl text-gray-400 group-hover:text-white"></i>
@@ -283,7 +267,6 @@
                     <p class="text-xs text-gray-500 mt-2">Layout moderno e visual</p>
                 </div>
 
-                <!-- Passo 3 -->
                 <div class="text-center group">
                     <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center border-2 border-gray-700 group-hover:border-brand-primary group-hover:bg-brand-primary/20 transition-all duration-300 mb-4">
                         <i class="fas fa-code text-xl text-gray-400 group-hover:text-white"></i>
@@ -292,7 +275,6 @@
                     <p class="text-xs text-gray-500 mt-2">Programação e Performance</p>
                 </div>
                 
-                 <!-- Passo 4 -->
                  <div class="text-center group">
                     <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center border-2 border-gray-700 group-hover:border-brand-primary group-hover:bg-brand-primary/20 transition-all duration-300 mb-4">
                         <i class="fas fa-search text-xl text-gray-400 group-hover:text-white"></i>
@@ -301,7 +283,6 @@
                     <p class="text-xs text-gray-500 mt-2">Ajustes finais</p>
                 </div>
 
-                <!-- Passo 5 -->
                 <div class="text-center group">
                     <div class="w-16 h-16 mx-auto bg-brand-primary/20 rounded-full flex items-center justify-center border-2 border-brand-primary mb-4 shadow-[0_0_15px_rgba(59,130,246,0.5)]">
                         <i class="fas fa-check text-xl text-brand-primary"></i>
@@ -313,7 +294,6 @@
         </div>
     </section>
 
-    <!-- Contacto / CTA Final -->
     <section id="contacto" class="py-24 bg-gradient-to-b from-transparent to-brand-darker relative z-10">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 class="text-4xl font-bold text-white mb-6">Vamos elevar o nível do seu negócio?</h2>
@@ -354,9 +334,9 @@
             </form>
 
             <div class="mt-10 flex justify-center space-x-6 text-gray-400">
-                <a href="https://wa.me/351910937520" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-whatsapp text-2xl"></i></a>
-                <a href="https://www.linkedin.com/in/kauan-matias/" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-linkedin text-2xl"></i></a>
-                <a href="https://github.com/KauanFortunato" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-github text-2xl"></i></a>
+                <a href="https://wa.me/351910937520" target="_blank" class="hover:text-brand-accent transition-colors"><i class="fab fa-whatsapp text-2xl"></i></a>
+                <a href="https://www.linkedin.com/in/kauan-matias/" target="_blank" class="hover:text-brand-primary transition-colors"><i class="fab fa-linkedin text-2xl"></i></a>
+                <a href="https://github.com/KauanFortunato" target="_blank" class="hover:text-brand-purple transition-colors"><i class="fab fa-github text-2xl"></i></a>
             </div>
         </div>
     </section>
@@ -368,6 +348,6 @@
         </p>
     </footer>
 
-    <script type="text/javascript" src="assets/js/script.js"></script>
+    <script type="text/javascript" src="script.js"></script>
 </body>
 </html>
